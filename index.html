@@ -27,8 +27,8 @@
 
     <title>Mortalis | Dark Fantasy Sandbox RTS/RPG by Domormu</title>
 
-    <link rel="stylesheet" href="style.css?v=hero-cleanup-20261030">
-    <script src="media-carousel.js?v=media-20260907" defer></script>
+    <link rel="stylesheet" href="style.css?v=living-world-1">
+    <script src="media-carousel.js?v=living-world-1" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <script type="application/ld+json">
@@ -48,7 +48,7 @@
     }
     </script>
 </head>
-<body>
+<body class="living-world">
     <header class="site-header">
         <div class="container header-inner">
             <a class="brand" href="#about" aria-label="Domormu home">
@@ -67,55 +67,50 @@
 
     <main id="top">
         <section id="about" class="hero" aria-labelledby="hero-title">
-            <div class="hero-backdrop" aria-hidden="true"></div>
+            <img class="hero-backdrop" src="assets/mortalis-hero-dusk.jpg" alt="" fetchpriority="high">
             <div class="container hero-grid">
-                <div class="hero-copy">
-                    <div class="hero-brand-lockup">
-                        <p class="eyebrow">Domormu presents</p>
-                        <h1 id="hero-title" class="hero-title">
-                            <span class="visually-hidden">Mortalis</span>
-                            <img
-                                class="hero-logo"
-                                src="assets/mortalis-logo.png"
-                                alt=""
-                                width="2048"
-                                height="542"
-                                decoding="async">
-                        </h1>
+                <h1 id="hero-title" class="hero-title">
+                    <img class="hero-logo" src="assets/mortalis-logo.png" alt="Mortalis" width="2048" height="542">
+                </h1>
+                <p class="hero-subtitle">Dark fantasy sandbox RTS/RPG</p>
+                <div class="scene-bar">
+                    <p role="status" id="scene-label">Lakeshore at dusk</p>
+                    <div class="scene-options" role="group" aria-label="Choose a landscape" hidden>
+                        <button type="button" data-scene="world-overlook" data-label="Above the lake" aria-pressed="false">Day</button>
+                        <button type="button" data-scene="hero-dusk" data-label="Lakeshore at dusk" aria-pressed="true">Dusk</button>
+                        <button type="button" data-scene="torch-rain" data-label="Torchlight in a storm" aria-pressed="false">Storm</button>
                     </div>
-                    <p class="hero-subtitle">Dark fantasy sandbox RTS/RPG</p>
-                    <p class="hero-text">
-                        Start as a nobody among many in a brutal world where factions wage
-                        holy wars, settlements are conquered and enslaved, and the unlucky
-                        become food. Carve out a slice of glory for yourself, or die trying.
-                    </p>
-
-                    <div class="hero-actions" aria-label="Mortalis links">
-                        <a class="button primary" href="#about" aria-label="Steam page coming soon">
-                            <i class="fa-brands fa-steam" aria-hidden="true"></i>
-                            Steam Coming Soon
+                </div>
+                <div class="hero-actions" aria-label="Mortalis links">
+                    <a class="button primary" href="#about" aria-label="Steam page coming soon">
+                        <i class="fa-brands fa-steam" aria-hidden="true"></i>
+                        Steam Coming Soon
+                    </a>
+                    <a class="button secondary" href="https://discord.gg/8gwk2HYz9w" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-discord" aria-hidden="true"></i>
+                        Join Discord
+                    </a>
+                    <span class="hero-social-links">
+                        <a class="hero-social" href="https://www.youtube.com/@Domormu" target="_blank" rel="noopener noreferrer" aria-label="Domormu on YouTube (opens in a new tab)" title="YouTube">
+                            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
                         </a>
-                        <a class="button secondary" href="https://discord.gg/8gwk2HYz9w" target="_blank" rel="noopener noreferrer">
-                            <i class="fa-brands fa-discord" aria-hidden="true"></i>
-                            Join Discord
+                        <a class="hero-social" href="https://www.twitch.tv/domormu" target="_blank" rel="noopener noreferrer" aria-label="Domormu on Twitch (opens in a new tab)" title="Twitch">
+                            <i class="fa-brands fa-twitch" aria-hidden="true"></i>
                         </a>
-                        <span class="hero-social-links">
-                            <a class="hero-social" href="https://www.youtube.com/@Domormu" target="_blank" rel="noopener noreferrer" aria-label="Domormu on YouTube (opens in a new tab)" title="YouTube">
-                                <i class="fa-brands fa-youtube" aria-hidden="true"></i>
-                            </a>
-                            <a class="hero-social" href="https://www.twitch.tv/domormu" target="_blank" rel="noopener noreferrer" aria-label="Domormu on Twitch (opens in a new tab)" title="Twitch">
-                                <i class="fa-brands fa-twitch" aria-hidden="true"></i>
-                            </a>
-                        </span>
-                    </div>
-
+                    </span>
                 </div>
             </div>
         </section>
 
         <section id="media" class="section media-section" aria-labelledby="media-title">
-            <div class="container media-heading">
-                <h2 id="media-title" class="eyebrow">Media</h2>
+            <div class="container">
+                <div class="preview-title">
+                    <h2 id="media-title">Beyond the lake</h2>
+                    <button type="button" class="show-gallery" aria-controls="gallery screenshots" aria-expanded="false" hidden></button>
+                </div>
+                <div class="previews" hidden></div>
+            </div>
+            <div id="gallery" class="container media-heading">
                 <div class="media-filters" data-media-filters role="group" aria-label="Filter screenshots" hidden>
                     <button class="media-filter" type="button" data-media-filter="all" aria-pressed="true" aria-controls="media-viewport">All</button>
                     <button class="media-filter" type="button" data-media-filter="world" aria-pressed="false" aria-controls="media-viewport">World &amp; Weather</button>
@@ -124,22 +119,22 @@
                     <button class="media-filter" type="button" data-media-filter="stories" aria-pressed="false" aria-controls="media-viewport">Settlements &amp; Stories</button>
                 </div>
             </div>
-            <div class="container media-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Mortalis screenshots">
+            <div id="screenshots" class="container media-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="Mortalis screenshots">
                 <div class="media-stage">
                     <div id="media-viewport" class="media-viewport" data-carousel-viewport tabindex="0" aria-label="Screenshot carousel. Use left and right arrow keys to browse.">
                         <figure class="media-slide" data-carousel-slide data-category="combat">
                             <div class="media-frame">
-                                <img src="assets/mortalis-melee-20260908.jpg" alt="An armored spear line engaging opponents on a forest road in Mortalis" width="2560" height="1440" loading="lazy" decoding="async">
+                                <img data-preview src="assets/mortalis-melee-20260908.jpg" alt="An armored spear line engaging opponents on a forest road in Mortalis" width="2560" height="1440" loading="lazy" decoding="async">
                             </div>
                         </figure>
                         <figure class="media-slide" data-carousel-slide data-category="stories">
                             <div class="media-frame">
-                                <img src="assets/mortalis-imperial-hall-20260908.jpg" alt="A character standing above a red-carpeted staircase at a columned imperial hall in Mortalis" width="2560" height="1440" loading="lazy" decoding="async">
+                                <img data-preview src="assets/mortalis-imperial-hall-20260908.jpg" alt="A character standing above a red-carpeted staircase at a columned imperial hall in Mortalis" width="2560" height="1440" loading="lazy" decoding="async">
                             </div>
                         </figure>
                         <figure class="media-slide" data-carousel-slide data-category="world">
                             <div class="media-frame">
-                                <img src="assets/mortalis-torch-rain.jpg" alt="A traveler raising a burning torch over a rain-soaked valley in Mortalis" width="2560" height="1440" loading="lazy" decoding="async">
+                                <img data-preview src="assets/mortalis-torch-rain.jpg" alt="A traveler raising a burning torch over a rain-soaked valley in Mortalis" width="2560" height="1440" loading="lazy" decoding="async">
                             </div>
                         </figure>
                         <figure class="media-slide" data-carousel-slide data-category="combat">
@@ -174,7 +169,7 @@
                         </figure>
                         <figure class="media-slide" data-carousel-slide data-category="life">
                             <div class="media-frame">
-                                <img src="assets/mortalis-tesserae.jpg" alt="A friendly game of Tesserae between Maro and Hedon in Mortalis" width="2560" height="1440" loading="lazy" decoding="async">
+                                <img data-preview src="assets/mortalis-tesserae.jpg" alt="A friendly game of Tesserae between Maro and Hedon in Mortalis" width="2560" height="1440" loading="lazy" decoding="async">
                             </div>
                         </figure>
                         <figure class="media-slide" data-carousel-slide data-category="world">
@@ -206,6 +201,11 @@
                 </div>
                 <div class="media-dots" data-media-dots role="group" aria-label="Choose screenshot" hidden></div>
             </div>
+            <p class="world-pitch">
+                Start as a nobody among many in a brutal world where factions wage
+                holy wars, settlements are conquered and enslaved, and the unlucky
+                become food. Carve out a slice of glory for yourself, or die trying.
+            </p>
         </section>
 
         <section id="creator" class="section creator-section">
