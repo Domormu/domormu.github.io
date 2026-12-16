@@ -1,32 +1,65 @@
 (() => {
-    const options = document.querySelector(".scene-options");
-    const backdrop = document.querySelector(".hero-backdrop");
-    const label = document.querySelector("#scene-label");
-    if (!options || !backdrop || !label) return;
+    const dusk = document.querySelector(".hero-backdrop");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!dusk || !dusk.animate || !window.IntersectionObserver) return;
 
-    let request = 0;
-    const positions = { "world-overlook": "23%", "hero-dusk": "70%", "torch-rain": "74%" };
-    const buttons = [...options.querySelectorAll("button")];
-    for (const button of buttons) {
-        button.addEventListener("click", async () => {
-            const current = ++request;
-            const scene = button.dataset.scene;
-            const image = new Image();
-            image.src = "assets/mortalis-" + scene + ".jpg";
-            try {
-                await image.decode();
-            } catch {
-                if (current === request) label.textContent = "Scene unavailable. Try again.";
-                return;
+    // Dusk stays opaque underneath both landscapes, including during fades.
+    const scenes = [
+        { name: "world-overlook", position: "23%", opacity: [0, 0, 1, 1, 1, 0, 0] },
+        { name: "torch-rain", position: "74%", opacity: [0, 0, 0, 0, 1, 1, 0] }
+    ];
+    let visible = false;
+    let loading = false;
+    const animations = [];
+
+    async function sync() {
+        const play = visible && !document.hidden && !motion.matches;
+        if (!play || animations.length) {
+            for (const animation of animations) {
+                if (motion.matches) animation.cancel();
+                else if (play) animation.play();
+                else animation.pause();
             }
-            if (current !== request) return;
-            backdrop.src = image.src;
-            backdrop.style.objectPosition = positions[scene] + " 52%";
-            label.textContent = button.dataset.label;
-            buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-        });
+            return;
+        }
+        if (loading) return;
+        loading = true;
+        try {
+            await Promise.all(scenes.map(async scene => {
+                const image = new Image();
+                image.className = "hero-backdrop";
+                image.alt = "";
+                image.style.objectPosition = scene.position + " 52%";
+                image.style.opacity = "0";
+                image.src = "assets/mortalis-" + scene.name + ".jpg";
+                await image.decode();
+                scene.image = image;
+            }));
+        } catch {
+            // Leave the original dusk photograph in place on a failed load.
+            return;
+        }
+
+        // Hold each scene for eight seconds, then dissolve over two.
+        const seconds = [0, 8, 10, 18, 20, 28, 30];
+        let previous = dusk;
+        for (const scene of scenes) {
+            previous.after(scene.image);
+            previous = scene.image;
+            const frames = seconds.map((time, i) => ({
+                offset: time / 30, opacity: scene.opacity[i], easing: "ease-in-out"
+            }));
+            animations.push(scene.image.animate(frames, { duration: 30000, iterations: Infinity }));
+        }
+        sync();
     }
-    options.hidden = false;
+
+    new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        sync();
+    }).observe(dusk);
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
 })();
 
 (() => {
